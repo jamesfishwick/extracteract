@@ -21,22 +21,81 @@ The script requires the following tools:
 - **Ghostscript** - For PDF to TIFF conversion
 - **ImageMagick** - For image format conversions
 - **Tesseract** - For OCR processing
+- **Bash** - Shell environment (included in macOS/Linux, requires setup on Windows)
 
-#### macOS (Homebrew)
+### Platform-Specific Installation
+
+#### macOS
+
+**Using Homebrew:**
 ```bash
 brew install ghostscript imagemagick tesseract
 ```
 
-#### Ubuntu/Debian
+**Using MacPorts:**
+```bash
+sudo port install ghostscript imagemagick tesseract
+```
+
+#### Linux Distributions
+
+**Ubuntu/Debian/Linux Mint:**
 ```bash
 sudo apt-get update
 sudo apt-get install ghostscript imagemagick tesseract-ocr
 ```
 
-#### Fedora/RHEL
+**Fedora/RHEL/CentOS:**
 ```bash
 sudo dnf install ghostscript ImageMagick tesseract
+# For older versions using yum:
+sudo yum install ghostscript ImageMagick tesseract
 ```
+
+**openSUSE:**
+```bash
+sudo zypper install ghostscript ImageMagick tesseract-ocr
+```
+
+**Arch Linux/Manjaro:**
+```bash
+sudo pacman -S ghostscript imagemagick tesseract
+```
+
+**Alpine Linux:**
+```bash
+sudo apk add ghostscript imagemagick tesseract-ocr
+```
+
+#### Windows
+
+**Option 1: Windows Subsystem for Linux (WSL) - Recommended**
+
+1. Install WSL2 following [Microsoft's guide](https://docs.microsoft.com/en-us/windows/wsl/install)
+2. Install Ubuntu from the Microsoft Store
+3. In WSL terminal, run:
+```bash
+sudo apt-get update
+sudo apt-get install ghostscript imagemagick tesseract-ocr
+```
+
+**Option 2: Git Bash**
+
+1. Install [Git for Windows](https://gitforwindows.org/) which includes Git Bash
+2. Download and install Windows versions:
+   - [Ghostscript for Windows](https://www.ghostscript.com/releases/gsdnld.html)
+   - [ImageMagick for Windows](https://imagemagick.org/script/download.php#windows)
+   - [Tesseract for Windows](https://github.com/UB-Mannheim/tesseract/wiki)
+3. Add each tool to your PATH environment variable
+4. Run the script in Git Bash
+
+**Option 3: Cygwin**
+
+1. Install [Cygwin](https://www.cygwin.com/)
+2. During setup, select packages: ghostscript, ImageMagick, tesseract-ocr
+3. Run the script in Cygwin terminal
+
+**Note for Windows users:** The script uses Unix-style paths. When specifying file paths in Windows, use forward slashes (/) or Git Bash will convert them automatically.
 
 ### Script Installation
 
@@ -153,16 +212,58 @@ which gs convert tesseract
 
 ### Language pack errors
 Install the required language pack:
-```bash
-# macOS
-brew install tesseract-lang
 
-# Ubuntu
-sudo apt-get install tesseract-ocr-[lang]
+**macOS:**
+```bash
+brew install tesseract-lang
 ```
+
+**Ubuntu/Debian:**
+```bash
+sudo apt-get install tesseract-ocr-[lang]
+# Example: sudo apt-get install tesseract-ocr-deu
+```
+
+**Fedora/RHEL:**
+```bash
+sudo dnf install tesseract-langpack-[lang]
+# Example: sudo dnf install tesseract-langpack-deu
+```
+
+**Arch Linux:**
+```bash
+sudo pacman -S tesseract-data-[lang]
+# Example: sudo pacman -S tesseract-data-deu
+```
+
+**Windows:**
+- WSL: Use the Ubuntu/Debian commands above
+- Native: Download language files from [tessdata repository](https://github.com/tesseract-ocr/tessdata) and place in Tesseract's tessdata directory
 
 ### Memory issues with large files
 For very large PDFs, you may need to increase available memory or process pages individually.
+
+### Windows-specific issues
+
+**"Command not found" in Git Bash:**
+- Ensure tools are in PATH: `echo $PATH`
+- Use full paths if needed: `/c/Program\ Files/gs/gs.exe`
+
+**Path issues:**
+```bash
+# Windows path style (Git Bash auto-converts):
+./ocr2pdf.sh C:/Users/username/Documents/scan.pdf
+
+# Unix style (preferred):
+./ocr2pdf.sh /c/Users/username/Documents/scan.pdf
+```
+
+**Line ending issues:**
+If you get errors about `\r` characters:
+```bash
+# Convert line endings
+sed -i 's/\r$//' ocr2pdf.sh
+```
 
 ## Contributing
 
