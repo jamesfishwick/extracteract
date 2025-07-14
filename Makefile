@@ -5,10 +5,16 @@ BINDIR = $(PREFIX)/bin
 SCRIPT = ocr2pdf.sh
 TARGET = ocr2pdf
 
-.PHONY: all install uninstall test lint clean help
+.PHONY: all install uninstall deps test lint clean help
 
 # Default target
 all: help
+
+# Install dependencies
+deps:
+	@echo "Installing dependencies..."
+	@chmod +x install-deps.sh
+	@./install-deps.sh
 
 # Install the script
 install:
@@ -54,12 +60,18 @@ help:
 	@echo "ocr2pdf - Convert images and PDFs to searchable PDFs"
 	@echo ""
 	@echo "Available targets:"
+	@echo "  make deps       - Install system dependencies"
 	@echo "  make install    - Install ocr2pdf to $(BINDIR)"
 	@echo "  make uninstall  - Remove ocr2pdf from system"
 	@echo "  make lint       - Run shellcheck on the script"
 	@echo "  make test       - Run basic tests"
 	@echo "  make clean      - Remove temporary files"
 	@echo "  make help       - Show this help message"
+	@echo ""
+	@echo "Quick start:"
+	@echo "  make deps       # Install dependencies"
+	@echo "  make test       # Verify everything works"
+	@echo "  make install    # Install globally"
 	@echo ""
 	@echo "You can override the installation prefix:"
 	@echo "  make install PREFIX=~/.local"

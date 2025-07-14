@@ -105,12 +105,19 @@ git clone https://github.com/yourusername/ocr2pdf.git
 cd ocr2pdf
 ```
 
-2. Make the script executable:
+2. Install dependencies automatically:
+```bash
+./install-deps.sh
+```
+
+Or install dependencies manually using the platform-specific commands above.
+
+3. Make the script executable (if needed):
 ```bash
 chmod +x ocr2pdf.sh
 ```
 
-3. (Optional) Install globally:
+4. (Optional) Install globally:
 ```bash
 sudo make install
 # or manually:
