@@ -1,0 +1,13 @@
+# ShellCheck configuration for ocr2pdf
+
+# Use bash shell
+shell=bash
+
+# Exclude warnings we intentionally ignore
+# SC2086: Double quote to prevent globbing (we use it intentionally in some places)
+# SC2181: Check exit code directly (we use $? for readability in some cases)
+disable=SC2086,SC2181
+
+# Enable additional checks
+enable=require-variable-braces
+enable=quote-safe-variables

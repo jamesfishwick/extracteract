@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install shellcheck
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y shellcheck
+    
+    - name: Run shellcheck
+      run: make lint
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies (Ubuntu)
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ghostscript imagemagick tesseract-ocr
+    
+    - name: Install dependencies (macOS)
+      if: matrix.os == 'macos-latest'
+      run: |
+        brew install ghostscript imagemagick tesseract
+    
+    - name: Make script executable
+      run: chmod +x ocr2pdf.sh
+    
+    - name: Run tests
+      run: |
+        cd tests
+        chmod +x test_ocr2pdf.sh
+        ./test_ocr2pdf.sh
+    
+    - name: Test installation
+      run: |
+        sudo make install
+        which ocr2pdf
+        ocr2pdf -h

@@ -1,0 +1,155 @@
+#!/bin/bash
+
+# ocr2pdf.sh - Convert any image or PDF to an OCR'd PDF
+# Dependencies: ghostscript, imagemagick, tesseract
+
+set -euo pipefail
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Check dependencies
+check_deps() {
+    local missing_deps=()
+    
+    command -v gs >/dev/null 2>&1 || missing_deps+=("ghostscript")
+    command -v convert >/dev/null 2>&1 && echo -n || command -v magick >/dev/null 2>&1 || missing_deps+=("imagemagick")
+    command -v tesseract >/dev/null 2>&1 || missing_deps+=("tesseract")
+    
+    if [ ${#missing_deps[@]} -ne 0 ]; then
+        echo -e "${RED}Error: Missing dependencies: ${missing_deps[*]}${NC}"
+        echo "Install with: brew install ${missing_deps[*]}"
+        exit 1
+    fi
+}
+
+# Usage
+usage() {
+    echo "Usage: $0 [-o output.pdf] [-l language] [-d dpi] input_file"
+    echo ""
+    echo "Options:"
+    echo "  -o output.pdf    Output filename (default: input_basename_ocr.pdf)"
+    echo "  -l language      Tesseract language (default: eng)"
+    echo "  -d dpi          DPI for conversion (default: 300)"
+    echo "  -k              Keep intermediate files"
+    echo "  -h              Show this help"
+    echo ""
+    echo "Supported formats: PDF, JPEG, JPG, PNG, TIFF, TIF, BMP, GIF, WEBP"
+    exit 1
+}
+
+# Main function
+main() {
+    local input_file=""
+    local output_file=""
+    local language="eng"
+    local dpi="300"
+    local keep_temp=false
+    
+    # Parse arguments
+    while getopts "o:l:d:kh" opt; do
+        case $opt in
+            o) output_file="$OPTARG" ;;
+            l) language="$OPTARG" ;;
+            d) dpi="$OPTARG" ;;
+            k) keep_temp=true ;;
+            h) usage ;;
+            *) usage ;;
+        esac
+    done
+    shift $((OPTIND-1))
+    
+    # Check input file
+    if [ $# -eq 0 ]; then
+        echo -e "${RED}Error: No input file specified${NC}"
+        usage
+    fi
+    
+    input_file="$1"
+    
+    if [ ! -f "$input_file" ]; then
+        echo -e "${RED}Error: File '$input_file' not found${NC}"
+        exit 1
+    fi
+    
+    # Set default output filename if not specified
+    if [ -z "$output_file" ]; then
+        base_name=$(basename "$input_file" | sed 's/\.[^.]*$//')
+        output_file="${base_name}_ocr.pdf"
+    fi
+    
+    # Get file extension (lowercase)
+    ext=$(echo "${input_file##*.}" | tr '[:upper:]' '[:lower:]')
+    
+    # Create temp directory
+    temp_dir=$(mktemp -d)
+    trap "[ '$keep_temp' = false ] && rm -rf '$temp_dir'" EXIT
+    
+    echo -e "${GREEN}Processing: $input_file${NC}"
+    echo -e "Output will be: $output_file"
+    
+    # Convert to TIFF based on file type
+    tiff_file="$temp_dir/temp.tif"
+    
+    case "$ext" in
+        pdf)
+            echo "Converting PDF to TIFF..."
+            gs -sDEVICE=tiff32nc -r"$dpi" -o "$tiff_file" "$input_file" 2>/dev/null || {
+                echo -e "${RED}Error: Failed to convert PDF${NC}"
+                exit 1
+            }
+            ;;
+        jpg|jpeg|png|tiff|tif|bmp|gif|webp)
+            echo "Converting image to TIFF..."
+            # Try ImageMagick v7 first, then v6
+            if command -v magick >/dev/null 2>&1; then
+                magick "$input_file" -density "$dpi" "$tiff_file" 2>/dev/null || {
+                    echo -e "${RED}Error: Failed to convert image${NC}"
+                    exit 1
+                }
+            else
+                convert "$input_file" -density "$dpi" "$tiff_file" 2>/dev/null || {
+                    echo -e "${RED}Error: Failed to convert image${NC}"
+                    exit 1
+                }
+            fi
+            ;;
+        *)
+            echo -e "${RED}Error: Unsupported file format: .$ext${NC}"
+            echo "Supported formats: PDF, JPEG, JPG, PNG, TIFF, TIF, BMP, GIF, WEBP"
+            exit 1
+            ;;
+    esac
+    
+    # Run OCR
+    echo "Running OCR with language: $language..."
+    tesseract "$tiff_file" "$temp_dir/output" -l "$language" pdf 2>/dev/null || {
+        echo -e "${RED}Error: OCR failed${NC}"
+        echo "Make sure language pack is installed: tesseract-lang-$language"
+        exit 1
+    }
+    
+    # Move output to final location
+    mv "$temp_dir/output.pdf" "$output_file"
+    
+    # Show file size comparison
+    input_size=$(ls -lh "$input_file" | awk '{print $5}')
+    output_size=$(ls -lh "$output_file" | awk '{print $5}')
+    
+    echo -e "${GREEN}✓ Success!${NC}"
+    echo "Input:  $input_file ($input_size)"
+    echo "Output: $output_file ($output_size)"
+    
+    if [ "$keep_temp" = true ]; then
+        echo -e "${YELLOW}Temp files kept in: $temp_dir${NC}"
+    fi
+}
+
+# Check dependencies first
+check_deps
+
+# Run main function
+main "$@"

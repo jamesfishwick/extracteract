@@ -1,0 +1,32 @@
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Test outputs
+test_output/
+*.tif
+*.tiff
+
+# OCR output files (for testing)
+*_ocr.pdf
+test_*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Backup files
+*.bak
+*.backup
+
+# Log files
+*.log
