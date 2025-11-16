@@ -97,24 +97,25 @@ main() {
     case "$ext" in
         pdf)
             echo "Converting PDF to TIFF..."
-            gs -sDEVICE=tiff32nc -r"$dpi" -o "$tiff_file" "$input_file" 2>/dev/null || {
+            gs -sDEVICE=tiff32nc -r"$dpi" -o "$tiff_file" "$input_file" >/dev/null 2>&1
+
+            if [ ! -f "$tiff_file" ]; then
                 echo -e "${RED}Error: Failed to convert PDF${NC}"
                 exit 1
-            }
+            fi
             ;;
         jpg|jpeg|png|tiff|tif|bmp|gif|webp)
             echo "Converting image to TIFF..."
             # Try ImageMagick v7 first, then v6
             if command -v magick >/dev/null 2>&1; then
-                magick "$input_file" -density "$dpi" "$tiff_file" 2>/dev/null || {
-                    echo -e "${RED}Error: Failed to convert image${NC}"
-                    exit 1
-                }
+                magick "$input_file" -density "$dpi" "$tiff_file" >/dev/null 2>&1
             else
-                convert "$input_file" -density "$dpi" "$tiff_file" 2>/dev/null || {
-                    echo -e "${RED}Error: Failed to convert image${NC}"
-                    exit 1
-                }
+                convert "$input_file" -density "$dpi" "$tiff_file" >/dev/null 2>&1
+            fi
+
+            if [ ! -f "$tiff_file" ]; then
+                echo -e "${RED}Error: Failed to convert image${NC}"
+                exit 1
             fi
             ;;
         *)
@@ -123,14 +124,16 @@ main() {
             exit 1
             ;;
     esac
-    
+
     # Run OCR
     echo "Running OCR with language: $language..."
-    tesseract "$tiff_file" "$temp_dir/output" -l "$language" pdf 2>/dev/null || {
+    tesseract "$tiff_file" "$temp_dir/output" -l "$language" pdf >/dev/null 2>&1 || true
+
+    if [ ! -f "$temp_dir/output.pdf" ]; then
         echo -e "${RED}Error: OCR failed${NC}"
         echo "Make sure language pack is installed: tesseract-lang-$language"
         exit 1
-    }
+    fi
     
     # Move output to final location
     mv "$temp_dir/output.pdf" "$output_file"
