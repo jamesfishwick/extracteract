@@ -113,18 +113,27 @@ echo ""
 echo "Verifying installation..."
 echo "========================"
 
-missing_deps=()
-command -v gs >/dev/null 2>&1 && echo -e "✓ Ghostscript found" || missing_deps+=("ghostscript")
-command -v convert >/dev/null 2>&1 && echo -e "✓ ImageMagick found" || command -v magick >/dev/null 2>&1 && echo -e "✓ ImageMagick found" || missing_deps+=("imagemagick")
-command -v tesseract >/dev/null 2>&1 && echo -e "✓ Tesseract found" || missing_deps+=("tesseract")
+missing_required=()
+missing_optional=()
 
-if [ ${#missing_deps[@]} -eq 0 ]; then
+# Required dependencies
+command -v tesseract >/dev/null 2>&1 && echo -e "✓ Tesseract found (required)" || missing_required+=("tesseract")
+command -v gs >/dev/null 2>&1 && echo -e "✓ Ghostscript found (required for PDFs)" || missing_required+=("ghostscript")
+
+# Optional dependencies
+command -v convert >/dev/null 2>&1 && echo -e "✓ ImageMagick found (optional)" || command -v magick >/dev/null 2>&1 && echo -e "✓ ImageMagick found (optional)" || missing_optional+=("imagemagick")
+
+if [ ${#missing_required[@]} -eq 0 ]; then
     echo ""
-    echo -e "${GREEN}All dependencies installed successfully!${NC}"
+    echo -e "${GREEN}All required dependencies installed successfully!${NC}"
+    if [ ${#missing_optional[@]} -gt 0 ]; then
+        echo -e "${YELLOW}Optional dependencies not found: ${missing_optional[*]}${NC}"
+        echo "Basic image OCR will work without ImageMagick."
+    fi
     echo "You can now use: ./ocr2pdf.sh"
 else
     echo ""
-    echo -e "${RED}Missing dependencies: ${missing_deps[*]}${NC}"
+    echo -e "${RED}Missing required dependencies: ${missing_required[*]}${NC}"
     echo "Please install them manually and run this script again."
     exit 1
 fi
