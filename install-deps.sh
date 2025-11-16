@@ -15,7 +15,7 @@ echo "ocr2pdf Dependency Installer"
 echo "============================"
 
 # Detect OS
-if [[ "$OSTYPE" == "darwin"* ]]; then
+if [[ "${OSTYPE}" == "darwin"* ]]; then
     # macOS
     echo -e "${GREEN}Detected macOS${NC}"
     
@@ -33,7 +33,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
         exit 1
     fi
     
-elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+elif [[ "${OSTYPE}" == "linux-gnu"* ]]; then
     # Linux
     echo -e "${GREEN}Detected Linux${NC}"
     
@@ -41,7 +41,7 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     if [ -f /etc/os-release ]; then
         . /etc/os-release
         
-        case "$ID" in
+        case "${ID}" in
             ubuntu|debian|linuxmint|pop|elementary|zorin)
                 echo "Installing for Debian-based system..."
                 sudo apt-get update
@@ -73,7 +73,7 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
                 ;;
             
             *)
-                echo -e "${YELLOW}Warning: Unknown Linux distribution: $ID${NC}"
+                echo -e "${YELLOW}Warning: Unknown Linux distribution: ${ID}${NC}"
                 echo "Please install manually: ghostscript, imagemagick, tesseract"
                 exit 1
                 ;;
@@ -86,7 +86,7 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         exit 1
     fi
     
-elif [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
+elif [[ "${OSTYPE}" == "msys" ]] || [[ "${OSTYPE}" == "cygwin" ]]; then
     # Windows (Git Bash or Cygwin)
     echo -e "${YELLOW}Detected Windows environment${NC}"
     echo ""
@@ -104,7 +104,7 @@ elif [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
     exit 0
     
 else
-    echo -e "${RED}Error: Unsupported operating system: $OSTYPE${NC}"
+    echo -e "${RED}Error: Unsupported operating system: ${OSTYPE}${NC}"
     exit 1
 fi
 
