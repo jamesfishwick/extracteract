@@ -42,12 +42,14 @@ usage() {
 }
 
 # Main function
+# Global variable for trap access
+keep_temp=false
+
 main() {
     local input_file=""
     local output_file=""
     local language="eng"
     local dpi="300"
-    local keep_temp=false
     
     # Parse arguments
     while getopts "o:l:d:kh" opt; do
