@@ -19,9 +19,9 @@ A robust shell script that converts images and PDFs to searchable PDFs using OCR
 
 The script requires the following tools:
 
-- **Ghostscript** - For PDF to TIFF conversion
-- **ImageMagick** - For image format conversions
-- **Tesseract** - For OCR processing
+- **Tesseract** - For OCR processing (required)
+- **Ghostscript** - For PDF to TIFF conversion (required for PDF inputs)
+- **ImageMagick** - Not required for basic image OCR (optional)
 - **Bash** - Shell environment (included in macOS/Linux, requires setup on Windows)
 
 ### Platform-Specific Installation
@@ -220,10 +220,10 @@ tesseract --list-langs
 
 1. **Dependency Check**: Verifies all required tools are installed
 2. **Format Detection**: Identifies input file type
-3. **Conversion to TIFF**:
+3. **Format Preparation**:
    - PDFs: Uses Ghostscript to convert to TIFF
-   - Images: Uses ImageMagick to convert to TIFF
-4. **OCR Processing**: Tesseract analyzes the TIFF and creates a PDF with text layer
+   - Images: Passed directly to Tesseract (no conversion needed)
+4. **OCR Processing**: Tesseract analyzes the input and creates a searchable PDF with text layer
 5. **Cleanup**: Removes temporary files (unless `-k` flag is used)
 
 ## Troubleshooting
