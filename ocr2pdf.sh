@@ -51,10 +51,10 @@ main() {
     
     # Parse arguments
     while getopts "o:l:d:kh" opt; do
-        case $opt in
-            o) output_file="$OPTARG" ;;
-            l) language="$OPTARG" ;;
-            d) dpi="$OPTARG" ;;
+        case ${opt} in
+            o) output_file="${OPTARG}" ;;
+            l) language="${OPTARG}" ;;
+            d) dpi="${OPTARG}" ;;
             k) keep_temp=true ;;
             h) usage ;;
             *) usage ;;
@@ -117,7 +117,7 @@ main() {
     
     # Create temp directory
     temp_dir=$(mktemp -d)
-    trap "[ '$keep_temp' = false ] && rm -rf '$temp_dir'" EXIT
+    trap '[ "$keep_temp" = false ] && rm -rf "$temp_dir"' EXIT
     
     echo -e "${GREEN}Processing: $input_file${NC}"
     echo -e "Output will be: $output_file"
@@ -125,7 +125,7 @@ main() {
     # Convert to TIFF based on file type
     tiff_file="$temp_dir/temp.tif"
     
-    case "$ext" in
+    case "${ext}" in
         pdf)
             echo "Converting PDF to TIFF..."
             gs -sDEVICE=tiff32nc -r"$dpi" -o "$tiff_file" "$input_file" >/dev/null 2>&1
@@ -150,7 +150,7 @@ main() {
             fi
             ;;
         *)
-            echo -e "${RED}Error: Unsupported file format: .$ext${NC}"
+            echo -e "${RED}Error: Unsupported file format: .${ext}${NC}"
             echo "Supported formats: PDF, JPEG, JPG, PNG, TIFF, TIF, BMP, GIF, WEBP"
             exit 1
             ;;
