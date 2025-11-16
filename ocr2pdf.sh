@@ -61,24 +61,55 @@ main() {
         esac
     done
     shift $((OPTIND-1))
-    
+
+    # Validate DPI parameter
+    if ! [[ "${dpi}" =~ ^[0-9]+$ ]] || [ "${dpi}" -lt 72 ] || [ "${dpi}" -gt 1200 ]; then
+        echo -e "${RED}Error: DPI must be a number between 72 and 1200${NC}"
+        echo "Current value: ${dpi}"
+        exit 1
+    fi
+
+    # Validate language parameter (alphanumeric, underscore, and hyphen only)
+    if ! [[ "${language}" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+        echo -e "${RED}Error: Invalid language code format${NC}"
+        echo "Language codes should contain only letters, numbers, underscores, and hyphens"
+        echo "Current value: ${language}"
+        exit 1
+    fi
+
     # Check input file
     if [ $# -eq 0 ]; then
         echo -e "${RED}Error: No input file specified${NC}"
         usage
     fi
-    
+
     input_file="$1"
-    
+
+    # Validate input file exists and is readable
     if [ ! -f "$input_file" ]; then
         echo -e "${RED}Error: File '$input_file' not found${NC}"
         exit 1
     fi
-    
+
+    if [ ! -r "$input_file" ]; then
+        echo -e "${RED}Error: File '$input_file' is not readable${NC}"
+        exit 1
+    fi
+
+    # Get absolute path and validate it's safe
+    input_file=$(realpath "$input_file" 2>/dev/null || readlink -f "$input_file" 2>/dev/null || echo "$input_file")
+
     # Set default output filename if not specified
     if [ -z "$output_file" ]; then
         base_name=$(basename "$input_file" | sed 's/\.[^.]*$//')
         output_file="${base_name}_ocr.pdf"
+    fi
+
+    # Validate output path doesn't contain path traversal attempts
+    if [[ "$output_file" == *".."* ]] || [[ "$output_file" == "/"* ]]; then
+        echo -e "${RED}Error: Output path must be relative and cannot contain '..'${NC}"
+        echo "Provided: $output_file"
+        exit 1
     fi
     
     # Get file extension (lowercase)
