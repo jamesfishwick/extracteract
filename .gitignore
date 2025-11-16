@@ -30,3 +30,9 @@ Thumbs.db
 
 # Log files
 *.log
+
+# Serena MCP artifacts
+.serena/
+
+# Claude Code artifacts
+.claude/settings.local.json
