@@ -8,7 +8,7 @@ A robust shell script that converts images and PDFs to searchable PDFs using OCR
 - 🔍 Creates searchable PDFs with embedded text layer
 - 🌍 Multi-language OCR support
 - 🎨 Configurable DPI for quality control
-- 🚀 Automatic dependency checking
+- 🔧 Automatic dependency checking
 - 🎯 Smart format detection
 - 📊 File size comparison output
 - 🐛 Debug mode with intermediate file preservation
@@ -18,6 +18,7 @@ A robust shell script that converts images and PDFs to searchable PDFs using OCR
 ### Prerequisites
 
 The script requires the following tools:
+
 - **Ghostscript** - For PDF to TIFF conversion
 - **ImageMagick** - For image format conversions
 - **Tesseract** - For OCR processing
@@ -28,11 +29,13 @@ The script requires the following tools:
 #### macOS
 
 **Using Homebrew:**
+
 ```bash
 brew install ghostscript imagemagick tesseract
 ```
 
 **Using MacPorts:**
+
 ```bash
 sudo port install ghostscript imagemagick tesseract
 ```
@@ -40,12 +43,14 @@ sudo port install ghostscript imagemagick tesseract
 #### Linux Distributions
 
 **Ubuntu/Debian/Linux Mint:**
+
 ```bash
 sudo apt-get update
 sudo apt-get install ghostscript imagemagick tesseract-ocr
 ```
 
 **Fedora/RHEL/CentOS:**
+
 ```bash
 sudo dnf install ghostscript ImageMagick tesseract
 # For older versions using yum:
@@ -53,16 +58,19 @@ sudo yum install ghostscript ImageMagick tesseract
 ```
 
 **openSUSE:**
+
 ```bash
 sudo zypper install ghostscript ImageMagick tesseract-ocr
 ```
 
 **Arch Linux/Manjaro:**
+
 ```bash
 sudo pacman -S ghostscript imagemagick tesseract
 ```
 
 **Alpine Linux:**
+
 ```bash
 sudo apk add ghostscript imagemagick tesseract-ocr
 ```
@@ -74,6 +82,7 @@ sudo apk add ghostscript imagemagick tesseract-ocr
 1. Install WSL2 following [Microsoft's guide](https://docs.microsoft.com/en-us/windows/wsl/install)
 2. Install Ubuntu from the Microsoft Store
 3. In WSL terminal, run:
+
 ```bash
 sudo apt-get update
 sudo apt-get install ghostscript imagemagick tesseract-ocr
@@ -100,12 +109,14 @@ sudo apt-get install ghostscript imagemagick tesseract-ocr
 ### Script Installation
 
 1. Clone this repository:
+
 ```bash
 git clone https://github.com/yourusername/ocr2pdf.git
 cd ocr2pdf
 ```
 
 2. Install dependencies automatically:
+
 ```bash
 ./install-deps.sh
 ```
@@ -113,11 +124,13 @@ cd ocr2pdf
 Or install dependencies manually using the platform-specific commands above.
 
 3. Make the script executable (if needed):
+
 ```bash
 chmod +x ocr2pdf.sh
 ```
 
 4. (Optional) Install globally:
+
 ```bash
 sudo make install
 # or manually:
@@ -127,12 +140,14 @@ sudo cp ocr2pdf.sh /usr/local/bin/ocr2pdf
 ## Usage
 
 ### Basic Usage
+
 ```bash
 ./ocr2pdf.sh input_file.jpg
 # Creates: input_file_ocr.pdf
 ```
 
 ### Advanced Options
+
 ```bash
 ./ocr2pdf.sh [OPTIONS] input_file
 
@@ -147,16 +162,19 @@ Options:
 ### Examples
 
 1. **Convert a scanned image to searchable PDF:**
+
 ```bash
 ./ocr2pdf.sh scan.jpg
 ```
 
 2. **Convert with custom output name:**
+
 ```bash
 ./ocr2pdf.sh -o searchable_document.pdf scan.png
 ```
 
 3. **Process a German document:**
+
 ```bash
 # First install German language pack
 brew install tesseract-lang  # macOS
@@ -167,11 +185,13 @@ sudo apt-get install tesseract-ocr-deu  # Ubuntu
 ```
 
 4. **High-quality conversion:**
+
 ```bash
 ./ocr2pdf.sh -d 600 high_quality_scan.tiff
 ```
 
 5. **Debug mode (keep temp files):**
+
 ```bash
 ./ocr2pdf.sh -k problematic_file.pdf
 ```
@@ -179,6 +199,7 @@ sudo apt-get install tesseract-ocr-deu  # Ubuntu
 ## Language Support
 
 Tesseract supports over 100 languages. Common language codes:
+
 - `eng` - English (default)
 - `deu` - German
 - `fra` - French
@@ -190,6 +211,7 @@ Tesseract supports over 100 languages. Common language codes:
 - `chi_tra` - Chinese (Traditional)
 
 To see all available languages:
+
 ```bash
 tesseract --list-langs
 ```
@@ -198,7 +220,7 @@ tesseract --list-langs
 
 1. **Dependency Check**: Verifies all required tools are installed
 2. **Format Detection**: Identifies input file type
-3. **Conversion to TIFF**: 
+3. **Conversion to TIFF**:
    - PDFs: Uses Ghostscript to convert to TIFF
    - Images: Uses ImageMagick to convert to TIFF
 4. **OCR Processing**: Tesseract analyzes the TIFF and creates a PDF with text layer
@@ -207,56 +229,68 @@ tesseract --list-langs
 ## Troubleshooting
 
 ### "Command not found" errors
+
 Ensure all dependencies are installed:
+
 ```bash
 which gs convert tesseract
 ```
 
 ### OCR quality issues
+
 - Increase DPI: `./ocr2pdf.sh -d 600 file.pdf`
 - Ensure good scan quality
 - Try preprocessing the image with ImageMagick
 
 ### Language pack errors
+
 Install the required language pack:
 
 **macOS:**
+
 ```bash
 brew install tesseract-lang
 ```
 
 **Ubuntu/Debian:**
+
 ```bash
 sudo apt-get install tesseract-ocr-[lang]
 # Example: sudo apt-get install tesseract-ocr-deu
 ```
 
 **Fedora/RHEL:**
+
 ```bash
 sudo dnf install tesseract-langpack-[lang]
 # Example: sudo dnf install tesseract-langpack-deu
 ```
 
 **Arch Linux:**
+
 ```bash
 sudo pacman -S tesseract-data-[lang]
 # Example: sudo pacman -S tesseract-data-deu
 ```
 
 **Windows:**
+
 - WSL: Use the Ubuntu/Debian commands above
 - Native: Download language files from [tessdata repository](https://github.com/tesseract-ocr/tessdata) and place in Tesseract's tessdata directory
 
 ### Memory issues with large files
+
 For very large PDFs, you may need to increase available memory or process pages individually.
 
 ### Windows-specific issues
 
 **"Command not found" in Git Bash:**
+
 - Ensure tools are in PATH: `echo $PATH`
 - Use full paths if needed: `/c/Program\ Files/gs/gs.exe`
 
 **Path issues:**
+
 ```bash
 # Windows path style (Git Bash auto-converts):
 ./ocr2pdf.sh C:/Users/username/Documents/scan.pdf
@@ -267,18 +301,11 @@ For very large PDFs, you may need to increase available memory or process pages 
 
 **Line ending issues:**
 If you get errors about `\r` characters:
+
 ```bash
 # Convert line endings
 sed -i 's/\r$//' ocr2pdf.sh
 ```
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
 ## License
 
