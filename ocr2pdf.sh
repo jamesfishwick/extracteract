@@ -124,32 +124,23 @@ main() {
     echo -e "${GREEN}Processing: $input_file${NC}"
     echo -e "Output will be: $output_file"
     
-    # Convert to TIFF based on file type
-    tiff_file="$temp_dir/temp.tif"
-    
+    # Prepare file for OCR
+    ocr_input="$input_file"
+
     case "${ext}" in
         pdf)
             echo "Converting PDF to TIFF..."
-            gs -sDEVICE=tiff32nc -r"$dpi" -o "$tiff_file" "$input_file" >/dev/null 2>&1
+            ocr_input="$temp_dir/temp.tif"
+            gs -sDEVICE=tiff32nc -r"$dpi" -o "$ocr_input" "$input_file" >/dev/null 2>&1
 
-            if [ ! -f "$tiff_file" ]; then
+            if [ ! -f "$ocr_input" ]; then
                 echo -e "${RED}Error: Failed to convert PDF${NC}"
                 exit 1
             fi
             ;;
         jpg|jpeg|png|tiff|tif|bmp|gif|webp)
-            echo "Converting image to TIFF..."
-            # Try ImageMagick v7 first, then v6
-            if command -v magick >/dev/null 2>&1; then
-                magick "$input_file" -density "$dpi" "$tiff_file" >/dev/null 2>&1
-            else
-                convert "$input_file" -density "$dpi" "$tiff_file" >/dev/null 2>&1
-            fi
-
-            if [ ! -f "$tiff_file" ]; then
-                echo -e "${RED}Error: Failed to convert image${NC}"
-                exit 1
-            fi
+            # Tesseract can handle these formats directly
+            echo "Processing image..."
             ;;
         *)
             echo -e "${RED}Error: Unsupported file format: .${ext}${NC}"
@@ -160,7 +151,7 @@ main() {
 
     # Run OCR
     echo "Running OCR with language: $language..."
-    tesseract "$tiff_file" "$temp_dir/output" -l "$language" pdf >/dev/null 2>&1 || true
+    tesseract "$ocr_input" "$temp_dir/output" -l "$language" pdf >/dev/null 2>&1 || true
 
     if [ ! -f "$temp_dir/output.pdf" ]; then
         echo -e "${RED}Error: OCR failed${NC}"
