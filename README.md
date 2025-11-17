@@ -1,318 +1,177 @@
 # extracteract
 
-A robust shell script that extracts text from images and PDFs using Tesseract OCR (Optical Character Recognition), creating searchable PDFs.
+Extract text from images and PDFs using Tesseract OCR. Creates searchable PDFs.
 
-## Features
+## What it does
 
-- 🖼️ Supports multiple input formats: PDF, JPEG, PNG, TIFF, BMP, GIF, WEBP
-- 🔍 Creates searchable PDFs with embedded text layer
-- 🌍 Multi-language OCR support
-- 🎨 Configurable DPI for quality control
-- 🔧 Automatic dependency checking
-- 🎯 Smart format detection
-- 📊 File size comparison output
-- 🐛 Debug mode with intermediate file preservation
+Supports PDF, JPEG, PNG, TIFF, BMP, GIF, and WEBP files. Runs OCR, embeds the text layer, outputs a searchable PDF. You can set the language, adjust DPI for quality, and keep intermediate files for debugging.
+
+The script checks dependencies automatically and handles format detection.
 
 ## Installation
 
-### Prerequisites
+You need three tools:
 
-The script requires the following tools:
+- **Tesseract** - does the OCR (required)
+- **Ghostscript** - converts PDFs to TIFF (required for PDF inputs)
+- **ImageMagick** - not needed for basic image OCR (optional)
 
-- **Tesseract** - For OCR processing (required)
-- **Ghostscript** - For PDF to TIFF conversion (required for PDF inputs)
-- **ImageMagick** - Not required for basic image OCR (optional)
-- **Bash** - Shell environment (included in macOS/Linux, requires setup on Windows)
+### Quick install
 
-### Platform-Specific Installation
+Run the install script:
 
-#### macOS
+```bash
+git clone https://github.com/jamesfishwick/extracteract.git
+cd extracteract
+./install-deps.sh
+```
 
-**Using Homebrew:**
+The installer handles macOS (Homebrew or MacPorts), Linux (Ubuntu, Fedora, Arch, Alpine, openSUSE), and gives you guidance for Windows.
 
+### Manual install
+
+**macOS:**
 ```bash
 brew install ghostscript imagemagick tesseract
 ```
 
-**Using MacPorts:**
-
-```bash
-sudo port install ghostscript imagemagick tesseract
-```
-
-#### Linux Distributions
-
-**Ubuntu/Debian/Linux Mint:**
-
+**Ubuntu/Debian:**
 ```bash
 sudo apt-get update
 sudo apt-get install ghostscript imagemagick tesseract-ocr
 ```
 
-**Fedora/RHEL/CentOS:**
-
+**Fedora/RHEL:**
 ```bash
 sudo dnf install ghostscript ImageMagick tesseract
-# For older versions using yum:
-sudo yum install ghostscript ImageMagick tesseract
 ```
 
-**openSUSE:**
-
-```bash
-sudo zypper install ghostscript ImageMagick tesseract-ocr
-```
-
-**Arch Linux/Manjaro:**
-
+**Arch:**
 ```bash
 sudo pacman -S ghostscript imagemagick tesseract
 ```
 
-**Alpine Linux:**
+**Windows:**
+Use WSL2. Install Ubuntu from the Microsoft Store, then run the Ubuntu commands above. Or install [Git Bash](https://gitforwindows.org/) and grab Windows versions of [Ghostscript](https://www.ghostscript.com/releases/gsdnld.html), [ImageMagick](https://imagemagick.org/script/download.php#windows), and [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki). Add them to your PATH.
 
-```bash
-sudo apk add ghostscript imagemagick tesseract-ocr
-```
-
-#### Windows
-
-**Option 1: Windows Subsystem for Linux (WSL) - Recommended**
-
-1. Install WSL2 following [Microsoft's guide](https://docs.microsoft.com/en-us/windows/wsl/install)
-2. Install Ubuntu from the Microsoft Store
-3. In WSL terminal, run:
-
-```bash
-sudo apt-get update
-sudo apt-get install ghostscript imagemagick tesseract-ocr
-```
-
-**Option 2: Git Bash**
-
-1. Install [Git for Windows](https://gitforwindows.org/) which includes Git Bash
-2. Download and install Windows versions:
-   - [Ghostscript for Windows](https://www.ghostscript.com/releases/gsdnld.html)
-   - [ImageMagick for Windows](https://imagemagick.org/script/download.php#windows)
-   - [Tesseract for Windows](https://github.com/UB-Mannheim/tesseract/wiki)
-3. Add each tool to your PATH environment variable
-4. Run the script in Git Bash
-
-**Option 3: Cygwin**
-
-1. Install [Cygwin](https://www.cygwin.com/)
-2. During setup, select packages: ghostscript, ImageMagick, tesseract-ocr
-3. Run the script in Cygwin terminal
-
-**Note for Windows users:** The script uses Unix-style paths. When specifying file paths in Windows, use forward slashes (/) or Git Bash will convert them automatically.
-
-### Script Installation
-
-1. Clone this repository:
-
-```bash
-git clone https://github.com/yourusername/extracteract.git
-cd extracteract
-```
-
-2. Install dependencies automatically:
-
-```bash
-./install-deps.sh
-```
-
-Or install dependencies manually using the platform-specific commands above.
-
-3. Make the script executable (if needed):
-
+Make the script executable:
 ```bash
 chmod +x extracteract.sh
 ```
 
-4. (Optional) Install globally:
-
+Install globally (optional):
 ```bash
 sudo make install
-# or manually:
-sudo cp extracteract.sh /usr/local/bin/extracteract
+# or: sudo cp extracteract.sh /usr/local/bin/extracteract
 ```
 
 ## Usage
 
-### Basic Usage
-
+Basic:
 ```bash
-./extracteract.sh input_file.jpg
-# Creates: input_file_ocr.pdf
+./extracteract.sh scan.jpg
+# Creates: scan_ocr.pdf
 ```
 
-### Advanced Options
-
+With options:
 ```bash
-./extracteract.sh [OPTIONS] input_file
+./extracteract.sh -o output.pdf -l deu -d 600 input.pdf
+```
 
 Options:
-  -o output.pdf    Specify output filename (default: input_basename_ocr.pdf)
-  -l language      Tesseract language code (default: eng)
-  -d dpi          DPI for conversion (default: 300)
-  -k              Keep intermediate files for debugging
-  -h              Show help message
-```
+- `-o filename` - custom output name (default: input_basename_ocr.pdf)
+- `-l code` - language code (default: eng)
+- `-d number` - DPI for conversion (default: 300, range: 72-1200)
+- `-k` - keep temp files for debugging
+- `-h` - help
 
 ### Examples
 
-1. **Convert a scanned image to searchable PDF:**
-
+German document:
 ```bash
-./extracteract.sh scan.jpg
-```
-
-2. **Convert with custom output name:**
-
-```bash
-./extracteract.sh -o searchable_document.pdf scan.png
-```
-
-3. **Process a German document:**
-
-```bash
-# First install German language pack
+# Install German language pack first
 brew install tesseract-lang  # macOS
-# or
 sudo apt-get install tesseract-ocr-deu  # Ubuntu
 
-./extracteract.sh -l deu german_document.pdf
+./extracteract.sh -l deu german_doc.pdf
 ```
 
-4. **High-quality conversion:**
-
+High quality scan:
 ```bash
-./extracteract.sh -d 600 high_quality_scan.tiff
+./extracteract.sh -d 600 scan.tiff
 ```
 
-5. **Debug mode (keep temp files):**
-
+Debug mode:
 ```bash
-./extracteract.sh -k problematic_file.pdf
+./extracteract.sh -k problem_file.pdf
 ```
 
-## Language Support
+## Language support
 
-Tesseract supports over 100 languages. Common language codes:
+Tesseract handles 100+ languages. Common codes:
 
 - `eng` - English (default)
 - `deu` - German
 - `fra` - French
 - `spa` - Spanish
-- `ita` - Italian
-- `por` - Portuguese
 - `jpn` - Japanese
-- `chi_sim` - Chinese (Simplified)
-- `chi_tra` - Chinese (Traditional)
+- `chi_sim` - Chinese Simplified
 
-To see all available languages:
-
+See all available:
 ```bash
 tesseract --list-langs
 ```
 
-## How It Works
+## How it works
 
-1. **Dependency Check**: Verifies all required tools are installed
-2. **Format Detection**: Identifies input file type
-3. **Format Preparation**:
-   - PDFs: Uses Ghostscript to convert to TIFF
-   - Images: Passed directly to Tesseract (no conversion needed)
-4. **OCR Processing**: Tesseract analyzes the input and creates a searchable PDF with text layer
-5. **Cleanup**: Removes temporary files (unless `-k` flag is used)
+1. Checks dependencies
+2. Detects input format
+3. Converts PDFs to TIFF using Ghostscript (images go straight to Tesseract)
+4. Runs OCR, creates searchable PDF with embedded text
+5. Cleans up temp files (unless you used `-k`)
 
 ## Troubleshooting
 
-### "Command not found" errors
+**"Command not found"**
 
-Ensure all dependencies are installed:
-
+Check what's installed:
 ```bash
 which gs convert tesseract
 ```
 
-### OCR quality issues
+**OCR quality is bad**
 
-- Increase DPI: `./extracteract.sh -d 600 file.pdf`
-- Ensure good scan quality
-- Try preprocessing the image with ImageMagick
-
-### Language pack errors
-
-Install the required language pack:
-
-**macOS:**
-
+Try higher DPI:
 ```bash
-brew install tesseract-lang
+./extracteract.sh -d 600 file.pdf
 ```
 
-**Ubuntu/Debian:**
+**Missing language pack**
 
+Install it:
 ```bash
-sudo apt-get install tesseract-ocr-[lang]
-# Example: sudo apt-get install tesseract-ocr-deu
+brew install tesseract-lang  # macOS
+sudo apt-get install tesseract-ocr-deu  # Ubuntu (replace 'deu' with your language)
 ```
 
-**Fedora/RHEL:**
+**Windows path issues in Git Bash**
 
+Use forward slashes:
 ```bash
-sudo dnf install tesseract-langpack-[lang]
-# Example: sudo dnf install tesseract-langpack-deu
+./extracteract.sh C:/Users/you/scan.pdf
+# Or Unix style:
+./extracteract.sh /c/Users/you/scan.pdf
 ```
 
-**Arch Linux:**
+**Line ending errors (`\r` characters)**
 
+Convert to Unix format:
 ```bash
-sudo pacman -S tesseract-data-[lang]
-# Example: sudo pacman -S tesseract-data-deu
-```
-
-**Windows:**
-
-- WSL: Use the Ubuntu/Debian commands above
-- Native: Download language files from [tessdata repository](https://github.com/tesseract-ocr/tessdata) and place in Tesseract's tessdata directory
-
-### Memory issues with large files
-
-For very large PDFs, you may need to increase available memory or process pages individually.
-
-### Windows-specific issues
-
-**"Command not found" in Git Bash:**
-
-- Ensure tools are in PATH: `echo $PATH`
-- Use full paths if needed: `/c/Program\ Files/gs/gs.exe`
-
-**Path issues:**
-
-```bash
-# Windows path style (Git Bash auto-converts):
-./extracteract.sh C:/Users/username/Documents/scan.pdf
-
-# Unix style (preferred):
-./extracteract.sh /c/Users/username/Documents/scan.pdf
-```
-
-**Line ending issues:**
-If you get errors about `\r` characters:
-
-```bash
-# Convert line endings
 sed -i 's/\r$//' extracteract.sh
 ```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT - see [LICENSE](LICENSE)
 
-## Acknowledgments
-
-- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) by Google
-- [Ghostscript](https://www.ghostscript.com/)
-- [ImageMagick](https://imagemagick.org/)
+Built with [Tesseract OCR](https://github.com/tesseract-ocr/tesseract), [Ghostscript](https://www.ghostscript.com/), and [ImageMagick](https://imagemagick.org/).
