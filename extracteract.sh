@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# ocr2pdf.sh - Convert any image or PDF to an OCR'd PDF
+# extracteract.sh - Extract text from images and PDFs using Tesseract OCR
 # Dependencies: ghostscript, imagemagick, tesseract
 
 set -euo pipefail

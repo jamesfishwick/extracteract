@@ -1,6 +1,6 @@
-# ocr2pdf
+# extracteract
 
-A robust shell script that converts images and PDFs to searchable PDFs using OCR (Optical Character Recognition).
+A robust shell script that extracts text from images and PDFs using Tesseract OCR (Optical Character Recognition), creating searchable PDFs.
 
 ## Features
 
@@ -111,8 +111,8 @@ sudo apt-get install ghostscript imagemagick tesseract-ocr
 1. Clone this repository:
 
 ```bash
-git clone https://github.com/yourusername/ocr2pdf.git
-cd ocr2pdf
+git clone https://github.com/yourusername/extracteract.git
+cd extracteract
 ```
 
 2. Install dependencies automatically:
@@ -126,7 +126,7 @@ Or install dependencies manually using the platform-specific commands above.
 3. Make the script executable (if needed):
 
 ```bash
-chmod +x ocr2pdf.sh
+chmod +x extracteract.sh
 ```
 
 4. (Optional) Install globally:
@@ -134,7 +134,7 @@ chmod +x ocr2pdf.sh
 ```bash
 sudo make install
 # or manually:
-sudo cp ocr2pdf.sh /usr/local/bin/ocr2pdf
+sudo cp extracteract.sh /usr/local/bin/extracteract
 ```
 
 ## Usage
@@ -142,14 +142,14 @@ sudo cp ocr2pdf.sh /usr/local/bin/ocr2pdf
 ### Basic Usage
 
 ```bash
-./ocr2pdf.sh input_file.jpg
+./extracteract.sh input_file.jpg
 # Creates: input_file_ocr.pdf
 ```
 
 ### Advanced Options
 
 ```bash
-./ocr2pdf.sh [OPTIONS] input_file
+./extracteract.sh [OPTIONS] input_file
 
 Options:
   -o output.pdf    Specify output filename (default: input_basename_ocr.pdf)
@@ -164,13 +164,13 @@ Options:
 1. **Convert a scanned image to searchable PDF:**
 
 ```bash
-./ocr2pdf.sh scan.jpg
+./extracteract.sh scan.jpg
 ```
 
 2. **Convert with custom output name:**
 
 ```bash
-./ocr2pdf.sh -o searchable_document.pdf scan.png
+./extracteract.sh -o searchable_document.pdf scan.png
 ```
 
 3. **Process a German document:**
@@ -181,19 +181,19 @@ brew install tesseract-lang  # macOS
 # or
 sudo apt-get install tesseract-ocr-deu  # Ubuntu
 
-./ocr2pdf.sh -l deu german_document.pdf
+./extracteract.sh -l deu german_document.pdf
 ```
 
 4. **High-quality conversion:**
 
 ```bash
-./ocr2pdf.sh -d 600 high_quality_scan.tiff
+./extracteract.sh -d 600 high_quality_scan.tiff
 ```
 
 5. **Debug mode (keep temp files):**
 
 ```bash
-./ocr2pdf.sh -k problematic_file.pdf
+./extracteract.sh -k problematic_file.pdf
 ```
 
 ## Language Support
@@ -238,7 +238,7 @@ which gs convert tesseract
 
 ### OCR quality issues
 
-- Increase DPI: `./ocr2pdf.sh -d 600 file.pdf`
+- Increase DPI: `./extracteract.sh -d 600 file.pdf`
 - Ensure good scan quality
 - Try preprocessing the image with ImageMagick
 
@@ -293,10 +293,10 @@ For very large PDFs, you may need to increase available memory or process pages 
 
 ```bash
 # Windows path style (Git Bash auto-converts):
-./ocr2pdf.sh C:/Users/username/Documents/scan.pdf
+./extracteract.sh C:/Users/username/Documents/scan.pdf
 
 # Unix style (preferred):
-./ocr2pdf.sh /c/Users/username/Documents/scan.pdf
+./extracteract.sh /c/Users/username/Documents/scan.pdf
 ```
 
 **Line ending issues:**
@@ -304,7 +304,7 @@ If you get errors about `\r` characters:
 
 ```bash
 # Convert line endings
-sed -i 's/\r$//' ocr2pdf.sh
+sed -i 's/\r$//' extracteract.sh
 ```
 
 ## License

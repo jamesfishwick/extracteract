@@ -41,16 +41,16 @@ jobs:
         brew install ghostscript imagemagick tesseract
     
     - name: Make script executable
-      run: chmod +x ocr2pdf.sh
-    
+      run: chmod +x extracteract.sh
+
     - name: Run tests
       run: |
         cd tests
-        chmod +x test_ocr2pdf.sh
-        ./test_ocr2pdf.sh
-    
+        chmod +x test_extracteract.sh
+        ./test_extracteract.sh
+
     - name: Test installation
       run: |
         sudo make install
-        which ocr2pdf
-        ocr2pdf -h
+        which extracteract
+        extracteract -h

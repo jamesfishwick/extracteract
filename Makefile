@@ -1,9 +1,9 @@
-# Makefile for ocr2pdf
+# Makefile for extracteract
 
 PREFIX ?= /usr/local
 BINDIR = $(PREFIX)/bin
-SCRIPT = ocr2pdf.sh
-TARGET = ocr2pdf
+SCRIPT = extracteract.sh
+TARGET = extracteract
 
 .PHONY: all install uninstall deps test lint clean help
 
@@ -57,12 +57,12 @@ clean:
 
 # Help target
 help:
-	@echo "ocr2pdf - Convert images and PDFs to searchable PDFs"
+	@echo "extracteract - Extract text from images and PDFs using Tesseract OCR"
 	@echo ""
 	@echo "Available targets:"
 	@echo "  make deps       - Install system dependencies"
-	@echo "  make install    - Install ocr2pdf to $(BINDIR)"
-	@echo "  make uninstall  - Remove ocr2pdf from system"
+	@echo "  make install    - Install extracteract to $(BINDIR)"
+	@echo "  make uninstall  - Remove extracteract from system"
 	@echo "  make lint       - Run shellcheck on the script"
 	@echo "  make test       - Run basic tests"
 	@echo "  make clean      - Remove temporary files"

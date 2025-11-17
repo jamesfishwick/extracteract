@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# install-deps.sh - Automatically install dependencies for ocr2pdf
+# install-deps.sh - Automatically install dependencies for extracteract
 # Supports macOS, Linux distributions, and provides guidance for Windows
 
 set -euo pipefail
@@ -11,8 +11,8 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-echo "ocr2pdf Dependency Installer"
-echo "============================"
+echo "extracteract Dependency Installer"
+echo "=================================="
 
 # Detect OS
 if [[ "${OSTYPE}" == "darwin"* ]]; then
@@ -130,7 +130,7 @@ if [ ${#missing_required[@]} -eq 0 ]; then
         echo -e "${YELLOW}Optional dependencies not found: ${missing_optional[*]}${NC}"
         echo "Basic image OCR will work without ImageMagick."
     fi
-    echo "You can now use: ./ocr2pdf.sh"
+    echo "You can now use: ./extracteract.sh"
 else
     echo ""
     echo -e "${RED}Missing required dependencies: ${missing_required[*]}${NC}"

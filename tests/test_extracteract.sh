@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# test_ocr2pdf.sh - Test suite for ocr2pdf
+# test_extracteract.sh - Test suite for extracteract
 
 set -euo pipefail
 
-SCRIPT="../ocr2pdf.sh"
+SCRIPT="../extracteract.sh"
 TEST_DIR="test_output"
 
 # Colors
@@ -47,8 +47,8 @@ run_test() {
 }
 
 # Run tests
-echo "Running ocr2pdf tests..."
-echo "========================"
+echo "Running extracteract tests..."
+echo "=============================="
 
 # Test 1: Script exists and is executable
 run_test "script exists" "[ -f ${SCRIPT} ]"

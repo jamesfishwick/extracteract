@@ -1,6 +1,6 @@
-# Contributing to ocr2pdf
+# Contributing to extracteract
 
-Thank you for your interest in contributing to ocr2pdf! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to extracteract! This document provides guidelines for contributing to the project.
 
 ## Code of Conduct
 
@@ -35,8 +35,8 @@ Thank you for your interest in contributing to ocr2pdf! This document provides g
 
 1. Clone your fork:
    ```bash
-   git clone https://github.com/yourusername/ocr2pdf.git
-   cd ocr2pdf
+   git clone https://github.com/yourusername/extracteract.git
+   cd extracteract
    ```
 
 2. Install dependencies:
